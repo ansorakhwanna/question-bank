@@ -8,6 +8,7 @@
  */
 
 const path = require('path');
+const fs = require('fs');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const express = require('express');
@@ -17,6 +18,18 @@ const questionRoutes = require('./routes/questionRoutes');
 const quizRoutes = require('./routes/quizRoutes');
 const authRoutes = require('./routes/authRoutes');
 const { getAuth } = require('./lib/auth');
+
+
+// يحدد مكان ملفات الواجهة سواء شغّلنا المشروع محليًا أو على استضافة serverless
+function publicFile(name) {
+  const candidates = [
+    path.join(__dirname, 'public', name),
+    path.join(process.cwd(), 'public', name),
+    path.join(process.cwd(), '..', 'public', name),
+    path.join(process.cwd(), '..', '..', 'public', name)
+  ];
+  return candidates.find((candidate) => fs.existsSync(candidate)) || candidates[0];
+}
 
 const app = express();
 
@@ -30,12 +43,12 @@ app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 
 // صفحة الطالب
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  res.sendFile(publicFile('index.html'));
 });
 
 // صفحة المسؤول (الصفحة نفسها مش سر، لكن البيانات ورا تسجيل دخول)
 app.get('/admin', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+  res.sendFile(publicFile('admin.html'));
 });
 
 app.get('/favicon.ico', (req, res) => res.status(204).end());
