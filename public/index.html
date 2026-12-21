@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>بنك الأسئلة — اختبار</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <h1>بنك الأسئلة</h1>
+      <p>اختار إجابة واحدة لكل سؤال، وبعد ما تسلّم هتشوف نتيجتك والإجابات الصحيحة.</p>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="quiz-section">
+    <p id="quiz-status" class="status" role="status"></p>
+    <div id="quiz-list"></div>
+    <div class="quiz-actions">
+      <p id="submit-status" class="status" role="status"></p>
+      <button id="submit-quiz" class="btn" type="button">تسليم الإجابات</button>
+    </div>
+  </section>
+
+  <section id="result-section" class="hidden">
+    <div class="card score-card">
+      <h2>نتيجتك</h2>
+      <p id="score-number" class="score-number"></p>
+      <p id="score-line" class="score-sub"></p>
+    </div>
+    <div id="review-list" style="margin-top:16px"></div>
+    <div class="quiz-actions">
+      <p class="status">تقدر تقفل الصفحة، أو تجرب تاني من الأول.</p>
+      <button id="retry" class="btn secondary" type="button">إعادة المحاولة</button>
+    </div>
+  </section>
+</main>
+
+<script src="/quiz.js" defer></script>
+</body>
+</html>

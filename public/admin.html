@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>إدارة الأسئلة — بنك الأسئلة</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <h1>إدارة الأسئلة</h1>
+      <p>الصفحة دي للمسؤول بس. الطلبة بيستخدموا صفحة الاختبار من غير تسجيل دخول.</p>
+    </div>
+    <div class="header-actions">
+      <button id="logout-btn" class="btn ghost hidden" type="button">خروج</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- تسجيل الدخول -->
+  <section id="login-view" class="card login-card hidden">
+    <h2>تسجيل دخول المسؤول</h2>
+    <p class="sub">اكتب باسورد الإدارة عشان تقدر تضيف أسئلة.</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="password">الباسورد</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required />
+      </div>
+      <button class="btn" type="submit" id="login-btn">دخول</button>
+      <p id="login-status" class="status" role="status" style="margin-top:12px"></p>
+    </form>
+  </section>
+
+  <!-- لوحة الإدارة -->
+  <div id="admin-view" class="hidden">
+    <section class="card">
+      <h2>إضافة سؤال جديد</h2>
+      <p class="sub">كل الحقول اللي عليها * مطلوبة.</p>
+      <form id="question-form">
+        <div class="field">
+          <label for="question-text">نص السؤال *</label>
+          <textarea id="question-text" rows="3" placeholder="اكتب نص السؤال هنا..." required></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="college">الكلية *</label>
+            <input type="text" id="college" placeholder="مثال: كلية الحاسبات والمعلومات" required />
+          </div>
+          <div class="field">
+            <label for="department">القسم *</label>
+            <input type="text" id="department" placeholder="مثال: علوم الحاسب" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="course">المادة *</label>
+            <input type="text" id="course" placeholder="مثال: قواعد البيانات" required />
+          </div>
+          <div class="field">
+            <label for="difficulty">الصعوبة</label>
+            <select id="difficulty">
+              <option value="سهل">سهل</option>
+              <option value="متوسط" selected>متوسط</option>
+              <option value="صعب">صعب</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>الخيارات *</label>
+          <div class="grid-2">
+            <input type="text" id="option-1" placeholder="الخيار الأول" required />
+            <input type="text" id="option-2" placeholder="الخيار الثاني" required />
+            <input type="text" id="option-3" placeholder="الخيار الثالث" required />
+            <input type="text" id="option-4" placeholder="الخيار الرابع" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="correct-answer">الإجابة الصحيحة *</label>
+          <select id="correct-answer" required>
+            <option value="0">الخيار الأول</option>
+            <option value="1">الخيار الثاني</option>
+            <option value="2">الخيار الثالث</option>
+            <option value="3">الخيار الرابع</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="explanation">شرح الإجابة (اختياري)</label>
+          <textarea id="explanation" rows="2" placeholder="ليه الإجابة دي هي الصح؟"></textarea>
+        </div>
+
+        <button class="btn" type="submit" id="save-btn">حفظ السؤال</button>
+        <p id="form-status" class="status" role="status" style="margin-top:12px"></p>
+      </form>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <h2>الأسئلة المحفوظة</h2>
+      <p class="sub" id="list-sub"></p>
+      <div id="questions-list" class="admin-list"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <a href="/">صفحة الاختبار</a>
+</footer>
+
+<script src="/admin.js" defer></script>
+</body>
+</html>
